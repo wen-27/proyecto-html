@@ -1,4 +1,6 @@
-
+/* ==============================
+   Reset y variables
+============================== */
 * {
   margin: 0;
   padding: 0;
@@ -8,7 +10,7 @@
 :root {
   --primary-color: #0A0A0A;       /* Negro intenso */
   --secondary-color: #1F3A5F;     /* Azul profundo */
-  --accent-color: #E4C580;        /* Dorado */
+  --accent-color: #E4C580;        /* Dorado elegante */
   --background-light: #F7F7F7;    /* Fondo claro */
   --detail-color: #2E2E2E;        /* Gris oscuro */
 
@@ -16,12 +18,12 @@
   --white: #ffffff;
   --border-color: #dddddd;
 
-  --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  --transition: all 0.3s ease;
+  --shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  --transition: all 0.35s ease;
 }
 
 body {
-  font-family: "cinzel", serif;
+  font-family: "Cinzel", serif;
   line-height: 1.6;
   color: var(--text-color);
   background-color: var(--background-light);
@@ -37,7 +39,7 @@ body {
    Header y navegación
 ============================== */
 .header {
-  background-color: var(--primary-color);
+  background-color: var(--secondary-color);
   box-shadow: var(--shadow);
   position: sticky;
   top: 0;
@@ -52,9 +54,10 @@ body {
 }
 
 .nav-brand h1 {
-  color: var(--accent-color); /* Dorado */
+  color: var(--accent-color);
   font-size: 2rem;
   font-weight: bold;
+  letter-spacing: 2px;
 }
 
 .nav-menu {
@@ -82,7 +85,7 @@ body {
    Hero Banner / Carrusel
 ============================== */
 .hero-banner {
-  height: 70vh;
+  height: 100vh;
   position: relative;
   overflow: hidden;
 }
@@ -95,41 +98,39 @@ body {
 
 .slide {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: fade 15s infinite;
+  opacity: 0;
+  animation: softFade 18s infinite;
 }
 
 .slide-1 {
-  background: linear-gradient(rgba(46, 46, 46, 0.6), rgba(46, 46, 46, 0.6)), 
-              url("../img/img_catalogo/reloj1.jpg") center / cover;
+  background: linear-gradient(rgba(20, 20, 20, 0.55), rgba(20, 20, 20, 0.55)), 
+              url("../img/img_catalogo/reloj5.jpg") center / cover;
   animation-delay: 0s;
 }
 
 .slide-2 {
-  background: linear-gradient(rgba(46, 46, 46, 0.6), rgba(46, 46, 46, 0.6)), 
-              url("../img/img_catalogo/reloj10.jpg") center / cover;
-  animation-delay: 5s;
+  background: linear-gradient(rgba(20, 20, 20, 0.55), rgba(20, 20, 20, 0.55)), 
+              url("../img/img_catalogo/reloj9.jpg") center / cover;
+  animation-delay: 6s;
 }
 
 .slide-3 {
-  background: linear-gradient(rgba(46, 46, 46, 0.6), rgba(46, 46, 46, 0.6)), 
-              url("../img/img_catalogo/reloj12.jpg") center / cover;
-  animation-delay: 10s;
+  background: linear-gradient(rgba(20, 20, 20, 0.55), rgba(20, 20, 20, 0.55)), 
+              url("../img/img_catalogo/reloj8.jpg") center / cover;
+  animation-delay: 12s;
 }
 
-@keyframes fade {
-  0%   { opacity: 0; }
-  5%   { opacity: 1; }
-  30%  { opacity: 1; }
-  35%  { opacity: 0; }
-  100% { opacity: 0; }
+/* Transición elegante */
+@keyframes softFade {
+  0% { opacity: 0; transform: scale(1.03) translateY(10px); filter: blur(3px); }
+  10% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+  30% { opacity: 1; transform: scale(1); filter: blur(0); }
+  40% { opacity: 0; transform: scale(1.02) translateY(-10px); filter: blur(3px); }
+  100% { opacity: 0; transform: scale(1.03) translateY(10px); filter: blur(3px); }
 }
 
 .slide-content {
@@ -144,35 +145,40 @@ body {
 .slide-content h2 {
   font-size: 3rem;
   margin-bottom: 1rem;
-  color: var(--accent-color); /* Dorado */
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+  color: var(--accent-color);
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+  animation: textAppear 6s infinite;
 }
 
 .slide-content p {
   font-size: 1.2rem;
   margin-bottom: 2rem;
-  color: var(--background-light);
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  color: var(--white);
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+  animation: textAppear 6s infinite;
 }
 
-.cta-button {
-  display: inline-block;
-  background-color: var(--accent-color); /* Dorado */
-  color: var(--primary-color);           /* Negro */
-  padding: 1rem 2rem;
-  text-decoration: none;
+.slide-content .cta-button {
+  background: var(--accent-color);
+  color: var(--primary-color);
+  padding: 0.8rem 2rem;
   border-radius: 40px;
   font-weight: bold;
+  text-decoration: none;
   transition: var(--transition);
-  text-transform: uppercase;
-  letter-spacing: 1px;
 }
 
-.cta-button:hover {
-  background-color: var(--secondary-color); /* Azul */
+.slide-content .cta-button:hover {
+  background: var(--secondary-color);
   color: var(--white);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 12px rgba(228, 197, 128, 0.6);
+}
+
+@keyframes textAppear {
+  0% { opacity: 0; transform: translateY(20px); }
+  15% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-10px); }
 }
 
 /* ==============================
@@ -187,19 +193,21 @@ body {
   text-align: center;
   font-size: 2.5rem;
   margin-bottom: 3rem;
-  color: var(--accent-color); /* Dorado */
+  color: var(--secondary-color);
 }
 
 .watches-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2rem;
 }
 
 .watch-card,
 .product-card {
-  background-color: var(--white);
-  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(0,0,0,0.05);
+  border-radius: 15px;
+  backdrop-filter: blur(12px);
   overflow: hidden;
   box-shadow: var(--shadow);
   transition: var(--transition);
@@ -207,78 +215,61 @@ body {
 
 .watch-card:hover,
 .product-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-}
-
-.watch-image,
-.product-image {
-  position: relative;
-  overflow: hidden;
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  border-color: var(--accent-color);
 }
 
 .watch-image img,
 .product-image img {
   width: 100%;
-  height: 250px;
+  height: 260px;
   object-fit: cover;
   transition: var(--transition);
 }
 
-.product-image img {
-  height: 300px;
-}
-
-.watch-card:hover .watch-image img,
-.product-card:hover .product-image img {
-  transform: scale(1.05);
+.watch-card:hover img,
+.product-card:hover img {
+  transform: scale(1.07);
 }
 
 .watch-info,
 .product-info {
   padding: 1.5rem;
+  background-color: var(--white);
 }
 
 .watch-info h3,
 .product-info h3 {
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   margin-bottom: 0.5rem;
-  color: var(--secondary-color); /* Azul */
-}
-
-.rating {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
-
-.stars {
-  color: var(--accent-color); /* Dorado */
-  font-size: 1.1rem;
-}
-
-.rating-text {
-  color: var(--detail-color);
-  font-size: 0.9rem;
+  color: var(--secondary-color);
 }
 
 .price {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-weight: bold;
-  color: var(--accent-color); /* Dorado */
+  color: var(--accent-color);
   margin-bottom: 1rem;
 }
+
 .btn-details {
   display: inline-block;
-  background-color: var(--secondary-color);
+  background: var(--secondary-color);
   color: var(--white);
-  padding: 0.75rem 1.5rem;
+  padding: 0.7rem 1.5rem;
   text-decoration: none;
-  border-radius: 5px;
+  border-radius: 30px;
+  font-weight: 600;
   transition: var(--transition);
-  font-weight: 500;
 }
+
+.btn-details:hover {
+  background: var(--accent-color);
+  color: var(--primary-color);
+  box-shadow: 0 0 12px rgba(228, 197, 128, 0.5);
+}
+
 /* ==============================
    Historia corporativa
 ============================== */
@@ -292,13 +283,7 @@ body {
   text-align: center;
   font-size: 2rem;
   margin-bottom: 1rem;
-  color: var(--accent-color); /* Dorado */
-}
-
-.company-history p {
-  text-align: center;
-  max-width: 800px;
-  margin: 0 auto 3rem auto;
+  color: var(--accent-color);
 }
 
 .timeline {
@@ -324,33 +309,16 @@ body {
   height: 15px;
   background: var(--accent-color);
   border-radius: 50%;
+  box-shadow: 0 0 8px rgba(228, 197, 128, 0.7);
 }
 
 .timeline-item .year {
   font-weight: bold;
-  color: var(--accent-color); /* Dorado */
+  color: var(--accent-color);
   font-size: 1.2rem;
 }
 
 .timeline-item .event {
-  color: var(--white);
-}
-
-.btn-secondary {
-  display: inline-block;
-  margin: 2rem auto 0;
-  text-align: center;
-  background: var(--primary-color); /* Negro */
-  color: var(--accent-color);       /* Dorado */
-  padding: 0.7rem 1.5rem;
-  border-radius: 40px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: var(--transition);
-}
-
-.btn-secondary:hover {
-  background: var(--secondary-color); /* Azul */
   color: var(--white);
 }
 
@@ -365,27 +333,10 @@ body {
   border-top: 1px solid var(--detail-color);
 }
 
-.footer-content {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 2rem;
-  margin-bottom: 1rem;
-}
-
-.footer-brand h3 {
-  color: var(--accent-color);
-}
-
-.footer-links {
-  list-style: none;
-  display: flex;
-  gap: 1.5rem;
-}
-
 .footer-links a {
-  text-decoration: none;
   color: var(--white);
+  text-decoration: none;
+  margin: 0 1rem;
   transition: var(--transition);
 }
 
@@ -408,3 +359,4 @@ body {
   font-size: 0.9rem;
   color: var(--accent-color);
 }
+
