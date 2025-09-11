@@ -1,3 +1,4 @@
+
 * {
   margin: 0;
   padding: 0;
@@ -5,25 +6,22 @@
 }
 
 :root {
+  --primary-color: #0A0A0A;       /* Negro intenso */
+  --secondary-color: #1F3A5F;     /* Azul profundo */
+  --accent-color: #E4C580;        /* Dorado */
+  --background-light: #F7F7F7;    /* Fondo claro */
+  --detail-color: #2E2E2E;        /* Gris oscuro */
 
-  --primary-color: #0A0A0A;  
-  --secondary-color: #1F3A5F;  
-  --accent-color: #E4C580;     
-  --background-light: #F7F7F7;  
-  --detail-color: #2E2E2E;      
-
-  
   --text-color: var(--detail-color);
   --white: #ffffff;
   --border-color: #dddddd;
 
- 
   --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   --transition: all 0.3s ease;
 }
 
 body {
-  font-family: "Georgia", serif;
+  font-family: "cinzel", serif;
   line-height: 1.6;
   color: var(--text-color);
   background-color: var(--background-light);
@@ -34,11 +32,12 @@ body {
   margin: 0 auto;
   padding: 0 20px;
 }
-/* ------------------------------------------------------------------  heder y navegacion  ----------------------------------------------------------------------*/
 
-
+/* ==============================
+   Header y navegación
+============================== */
 .header {
-  background-color: var(--primary-color); /* Negro intenso */
+  background-color: var(--primary-color);
   box-shadow: var(--shadow);
   position: sticky;
   top: 0;
@@ -53,7 +52,7 @@ body {
 }
 
 .nav-brand h1 {
-  color: var(--accent-color); /* Dorado suave */
+  color: var(--accent-color); /* Dorado */
   font-size: 2rem;
   font-weight: bold;
 }
@@ -66,7 +65,7 @@ body {
 
 .nav-menu a {
   text-decoration: none;
-  color: var(--accent-color); /* Dorado suave */
+  color: var(--white);
   font-weight: 600;
   transition: var(--transition);
   padding: 0.5rem 1rem;
@@ -75,11 +74,13 @@ body {
 
 .nav-menu a:hover,
 .nav-menu a.active {
-  color: var(--white); /* Blanco */
-  background-color: var(--secondary-color); /* Azul profundo */
+  background-color: var(--accent-color);
+  color: var(--primary-color);
 }
 
-/*-------------------------------------------------------------------------------------carrusel-----------------------------------------------------------------*/
+/* ==============================
+   Hero Banner / Carrusel
+============================== */
 .hero-banner {
   height: 70vh;
   position: relative;
@@ -106,13 +107,13 @@ body {
 }
 
 .slide-1 {
-  background: linear-gradient(rgba(10, 10, 10, 0.6), rgba(10, 10, 10, 0.6)), 
+  background: linear-gradient(rgba(46, 46, 46, 0.6), rgba(46, 46, 46, 0.6)), 
               url("../img/img_catalogo/reloj1.jpg") center / cover;
   animation-delay: 0s;
 }
 
 .slide-2 {
-  background: linear-gradient(rgba(31, 58, 95, 0.6), rgba(31, 58, 95, 0.6)), 
+  background: linear-gradient(rgba(46, 46, 46, 0.6), rgba(46, 46, 46, 0.6)), 
               url("../img/img_catalogo/reloj10.jpg") center / cover;
   animation-delay: 5s;
 }
@@ -123,7 +124,6 @@ body {
   animation-delay: 10s;
 }
 
-/* Animación de fade in/out */
 @keyframes fade {
   0%   { opacity: 0; }
   5%   { opacity: 1; }
@@ -144,7 +144,7 @@ body {
 .slide-content h2 {
   font-size: 3rem;
   margin-bottom: 1rem;
-  color: var(--accent-color);
+  color: var(--accent-color); /* Dorado */
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
 }
 
@@ -157,11 +157,11 @@ body {
 
 .cta-button {
   display: inline-block;
-  background-color: var(--primary-color);
-  color: var(--white);
+  background-color: var(--accent-color); /* Dorado */
+  color: var(--primary-color);           /* Negro */
   padding: 1rem 2rem;
   text-decoration: none;
-  border-radius: 5px;
+  border-radius: 40px;
   font-weight: bold;
   transition: var(--transition);
   text-transform: uppercase;
@@ -169,7 +169,242 @@ body {
 }
 
 .cta-button:hover {
-  background-color: #b8941f; /* dorado más fuerte */
+  background-color: var(--secondary-color); /* Azul */
+  color: var(--white);
   transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* ==============================
+   Destacados
+============================== */
+.featured-watches {
+  padding: 4rem 0;
+  background-color: var(--background-light);
+}
+
+.featured-watches h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  color: var(--accent-color); /* Dorado */
+}
+
+.watches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.watch-card,
+.product-card {
+  background-color: var(--white);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.watch-card:hover,
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.watch-image,
+.product-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.watch-image img,
+.product-image img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.product-image img {
+  height: 300px;
+}
+
+.watch-card:hover .watch-image img,
+.product-card:hover .product-image img {
+  transform: scale(1.05);
+}
+
+.watch-info,
+.product-info {
+  padding: 1.5rem;
+}
+
+.watch-info h3,
+.product-info h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: var(--secondary-color); /* Azul */
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.stars {
+  color: var(--accent-color); /* Dorado */
+  font-size: 1.1rem;
+}
+
+.rating-text {
+  color: var(--detail-color);
+  font-size: 0.9rem;
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--accent-color); /* Dorado */
+  margin-bottom: 1rem;
+}
+.btn-details {
+  display: inline-block;
+  background-color: var(--secondary-color);
+  color: var(--white);
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: var(--transition);
+  font-weight: 500;
+}
+/* ==============================
+   Historia corporativa
+============================== */
+.company-history {
+  background: var(--secondary-color);
+  padding: 4rem 2rem;
+  color: var(--white);
+}
+
+.company-history h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--accent-color); /* Dorado */
+}
+
+.company-history p {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 3rem auto;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 600px;
+  margin: 0 auto;
+  border-left: 2px solid var(--accent-color);
+  padding-left: 2rem;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -1.1rem;
+  top: 0.3rem;
+  width: 15px;
+  height: 15px;
+  background: var(--accent-color);
+  border-radius: 50%;
+}
+
+.timeline-item .year {
+  font-weight: bold;
+  color: var(--accent-color); /* Dorado */
+  font-size: 1.2rem;
+}
+
+.timeline-item .event {
+  color: var(--white);
+}
+
+.btn-secondary {
+  display: inline-block;
+  margin: 2rem auto 0;
+  text-align: center;
+  background: var(--primary-color); /* Negro */
+  color: var(--accent-color);       /* Dorado */
+  padding: 0.7rem 1.5rem;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: var(--transition);
+}
+
+.btn-secondary:hover {
+  background: var(--secondary-color); /* Azul */
+  color: var(--white);
+}
+
+/* ==============================
+   Footer
+============================== */
+.footer {
+  background: var(--primary-color);
+  color: var(--white);
+  padding: 2rem;
+  text-align: center;
+  border-top: 1px solid var(--detail-color);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-bottom: 1rem;
+}
+
+.footer-brand h3 {
+  color: var(--accent-color);
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: var(--white);
+  transition: var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--accent-color);
+}
+
+.footer-social a {
+  margin: 0 0.5rem;
+  text-decoration: none;
+  color: var(--accent-color);
+  transition: var(--transition);
+}
+
+.footer-social a:hover {
+  color: var(--white);
+}
+
+.footer-copy {
+  font-size: 0.9rem;
+  color: var(--accent-color);
 }
