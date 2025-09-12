@@ -585,6 +585,30 @@ body {
   margin-top: 0.5rem;
 }
 
+.catalog-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.6);
+}
+
+.hero-content {
+  position: relative;
+  text-align: center;
+  z-index: 2;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  font-family: 'Playfair Display', serif;
+  color: var(--accent-color);
+}
+
+.hero-content p {
+  color: var(--white);
+  font-size: 1.2rem;
+  margin-top: 0.5rem;
+}
 /* Timeline container con línea horizontal */
 .timeline-container {
   width: 100%;
@@ -810,8 +834,6 @@ body {
   margin-top: 2rem;
   font-size: 1.4rem;
   font-weight: 800;
-  font-size: 0.75rem;
-  font-weight: 500;
   color: var(--secondary-color);
   text-align: center;
 }
@@ -894,7 +916,6 @@ body {
   color: var(--white);
   padding: 2rem 1.5rem 1.5rem;
   transform: translateY(100%);
-  transition: var(--transition);
 }
 
 .grid-item:hover .grid-overlay {
