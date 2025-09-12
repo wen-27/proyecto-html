@@ -29,9 +29,12 @@ body {
   background: var(--background-light);
   color: var(--text-color);
   line-height: 1.6;
+<<<<<<< HEAD
   margin: 0;
   padding: 0;
 
+=======
+>>>>>>> 50349eb (feat: :sparkles: NO SE)
 }
 
 /* ===== Header de navegación ===== */
@@ -448,6 +451,7 @@ body {
   font-weight: 500;
 }
 
+<<<<<<< HEAD
 
 /* ===== Encabezado "Contáctanos" ===== */
 .contact-header {
@@ -483,11 +487,17 @@ body {
   }
 }
 
+=======
+>>>>>>> 50349eb (feat: :sparkles: NO SE)
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
   body {
     padding: 1.5rem 1rem;
   }
+<<<<<<< HEAD
+=======
+  
+>>>>>>> 50349eb (feat: :sparkles: NO SE)
   .form-header h1 {
     font-size: 2rem;
   }
@@ -496,6 +506,10 @@ body {
   .info-card {
     padding: 1.5rem;
   }
+<<<<<<< HEAD
+=======
+  
+>>>>>>> 50349eb (feat: :sparkles: NO SE)
   .social-grid {
     grid-template-columns: 1fr;
   }
@@ -505,6 +519,7 @@ body {
   .form-header h1 {
     font-size: 1.75rem;
   }
+<<<<<<< HEAD
 
 
   .form-header p {
@@ -512,11 +527,17 @@ body {
   }
 
 
+=======
+  
+>>>>>>> 50349eb (feat: :sparkles: NO SE)
   .form-header p {
     font-size: 1rem;
   }
   
+<<<<<<< HEAD
 
+=======
+>>>>>>> 50349eb (feat: :sparkles: NO SE)
   .form-container,
   .info-card {
     padding: 1rem;
