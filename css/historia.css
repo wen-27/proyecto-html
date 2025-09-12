@@ -791,7 +791,6 @@ body {
   border-radius: 50%;
   background-color: var(--border-color);
   cursor: pointer;
-  transition: var(--transition);
 }
 
 .dot.active {
@@ -936,5 +935,96 @@ body {
 
   .event-date {
     margin-top: 0.5rem;
+  }
+}
+
+
+/* Mobile portrait (<576px) */
+@media (max-width: 575px) {
+  .nav-brand h1 { font-size: 1rem; padding: 8; margin-right: 0px;}
+  .nav-menu { font-size: 9px; gap: 0px;}
+
+  .hero-content h1 {font-size: 5vw;}
+}
+
+
+@media (max-width: 768px) {
+  .timeline-events {
+    flex-direction: column;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .timeline-line {
+    width: 4px;
+    height: 100%;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, var(--secondary-color), var(--accent-color));
+  }
+
+  .timeline-event {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  /* Desactivar todas las animaciones y hover effects en móviles */
+  .timeline-circle {
+    pointer-events: none; /* Evita que sea interactivo */
+  }
+  
+  .timeline-circle:hover {
+    transform: scale(1); /* Elimina el efecto de escala */
+    box-shadow: var(--shadow); /* Vuelve a la sombra normal */
+  }
+
+  .event-card {
+    position: static;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    width: 100%;
+    max-width: 400px;
+    margin-top: 1rem;
+    /* Elimina transiciones para móviles */
+    transition: none;
+  }
+
+  .event-card:hover {
+    transform: none; /* Elimina transformación en hover */
+  }
+
+  .event-date {
+    margin-top: 0.5rem;
+    font-size: 1.2rem; /* Tamaño ligeramente menor para móviles */
+  }
+  
+  /* Ocultar elementos innecesarios en móviles */
+  .circle-inner {
+    display: none;
+  }
+  
+  /* Asegurar que las tarjetas sean siempre visibles */
+  .timeline-circle:hover + .event-card,
+  .event-card:hover {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  
+  /* Ajustar el espaciado para mejor visualización en móviles */
+  .timeline-container {
+    padding: 2rem 1rem;
+  }
+  
+  /* Mejorar visualización de las tarjetas en móviles */
+  .card-header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .category-badge {
+    align-self: flex-start;
   }
 }

@@ -522,3 +522,15 @@ body {
     padding: 1rem;
   }
 }
+
+
+@media (max-width: 575px) {
+  .nav-brand h1 { font-size: 1rem;}
+  .nav-menu { font-size: 9px; gap: 0px;}
+
+  .hero-content h1 {font-size: 5vw;}
+
+  .contact-header h1 {font-size: 5vw;}
+
+  body{padding: 0%;}
+}

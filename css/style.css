@@ -20,6 +20,12 @@
 
   --shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
   --transition: all 0.35s ease;
+
+  /* Tipografías fluidas */
+  --h1-size: clamp(2.2rem, 4vw + 1rem, 6rem);
+  --h2-size: clamp(1.5rem, 2.6vw + 0.6rem, 2.5rem);
+  --lead-size: clamp(1rem, 1.6vw + 0.6rem, 2rem);
+  --base-padding: clamp(12px, 1.5vw, 20px);
 }
 
 body {
@@ -32,7 +38,13 @@ body {
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding-inline: clamp(12px, 3vw, 32px);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
 
 /* ==============================
@@ -50,7 +62,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 2rem;
+  padding: 0.9rem clamp(12px, 3vw, 28px);
+  gap: 0.5rem;
 }
 
 .nav-brand h1 {
@@ -81,11 +94,22 @@ body {
   color: var(--primary-color);
 }
 
+/* Botón toggle (móvil) */
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--white);
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
 /* ==============================
   Hero Banner / Carrusel
 ============================== */
 .hero-banner {
   height: 100vh;
+  min-height: 600px;
   position: relative;
   overflow: hidden;
 }
@@ -106,7 +130,6 @@ body {
   opacity: 0;
   animation: softFade 18s infinite;
   background-color: #1F3A5F;
-
 }
 
 .slide-1 {
@@ -127,11 +150,10 @@ body {
   animation-delay: 12s;
 }
 
-/* Transición elegante */
 @keyframes softFade {
   0% { opacity: 0; transform: scale(1.03) translateY(10px); filter: blur(3px); }
   10% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
-  30% { opacity: 1; transform: scale(1); filter: blur(0); }
+  30% { opacity: 1; }
   40% { opacity: 0; transform: scale(1.02) translateY(-10px); filter: blur(3px); }
   100% { opacity: 0; transform: scale(1.03) translateY(10px); filter: blur(3px); }
 }
@@ -146,7 +168,7 @@ body {
 }
 
 .slide-content h2 {
-  font-size: 6rem;
+  font-size: var(--h1-size);
   font-weight: bold;
   color: transparent;
   background-image: linear-gradient(
@@ -162,17 +184,12 @@ body {
   animation: shine 4s linear infinite;
 }
 @keyframes shine {
-  0% {
-    background-position: -200% center;
-  }
-  100% {
-    background-position: 200% center;
-  }
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
 }
 
-
 .slide-content p {
-  font-size: 2rem;
+  font-size: var(--lead-size);
   margin-bottom: 4rem;
   color: #c0c0c0;
   text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
@@ -185,7 +202,7 @@ body {
   padding: 1.5rem 4rem;
   border-radius: 50px;
   font-size: 1.6rem;
-  font-weight: bold;
+  font-weight:bold;
   text-decoration: none;
   transition: var(--transition);
 }
@@ -199,7 +216,7 @@ body {
 @keyframes textAppear {
   0% { opacity: 0; transform: translateY(20px); }
   15% { opacity: 1; transform: translateY(0); }
-  80% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 1; }
   100% { opacity: 0; transform: translateY(-10px); }
 }
 
@@ -213,7 +230,7 @@ body {
 
 .featured-watches h2 {
   text-align: center;
-  font-size: 2.5rem;
+  font-size: var(--h2-size);
   margin-bottom: 3rem;
   color: var(--secondary-color);
 }
@@ -398,7 +415,7 @@ body {
   width: 100%;
   height: 250px; 
   overflow: hidden;
-  background: #0d1b2a;;
+  background: #0d1b2a;
 }
 
 .watch-image img {
@@ -412,7 +429,7 @@ body {
 }
 .watch-card {
   display: flex;
-  flex-direction: column; /* vertical */
+  flex-direction: column;
   background: #fff;
   border-radius: 12px;
   box-shadow: var(--shadow);
@@ -423,7 +440,6 @@ body {
 .watch-card:hover {
   transform: translateY(-6px);
 }
-
 
 /* Descripción oculta */
 .watch-desc {
@@ -454,16 +470,17 @@ body {
   line-height: 1.4;
   color: #f0f0f0;
 }
+
 .watch-info {
   background: #0d1b2a;
   padding: 15px;
   text-align: center;
   border-radius: 0 0 12px 12px;
-  color: #fff; /
+  color: #fff;
 }
 
 .watch-info h3 {
-  color: #c0c0c0; /* Dorado lujo */
+  color: #c0c0c0;
   font-weight: 600;
   font-size: 1.2rem;
   margin-bottom: 8px;
@@ -492,4 +509,55 @@ body {
 .watch-info .btn-details:hover {
   background: var(--accent-color);
   color: var(--primary-color);
+}
+
+/* ==============================
+  Responsive
+============================== */
+
+/* Desktop grandes (>=1200px) */
+@media (min-width: 1200px) {
+  .container { max-width: 1200px; }
+  .slide-content h2 { font-size: 6rem; }
+}
+
+/* Tablets y laptops pequeñas (>=768px && <992px) */
+@media (min-width: 768px) and (max-width: 991px) {
+  .slide-content h2 { font-size: clamp(2.6rem, 4vw, 4rem); }
+  .slide-content p { font-size: 1.25rem; }
+  .hero-banner { min-height: 68vh; }
+  .watch-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Mobile landscape / tablets pequeñas (>=576px && <768px) */
+@media (min-width: 576px) and (max-width: 767px) {
+  .nav-toggle { display: inline-flex; }
+  .hero-banner { height: 75vh; min-height: 520px; }
+  .slide-content h2 { font-size: clamp(2.2rem, 6vw, 3.2rem); }
+  .watch-grid { grid-template-columns: 1fr 1fr; }
+  .btn-details {padding: 0.4rem 0.8rem;}
+}
+
+/* Mobile portrait (<576px) */
+@media (max-width: 575px) {
+  .nav-brand h1 { font-size: 0.8rem; padding: 8; margin-right: 0px;}
+  .nav-menu { font-size: 8px; gap: 1px;}
+
+  .hero-banner { height: 60vh; min-height: 420px; }
+  .slide-content { padding: clamp(12px, 3vw, 18px); }
+  .slide-content h2 { font-size: clamp(1.6rem, 7.5vw, 2.6rem); }
+  .slide-content p { font-size: clamp(0.95rem, 3.5vw, 1.1rem); }
+
+  .watch-grid { grid-template-columns: 1fr; gap: 14px; }
+  .watch-image { height: clamp(160px, 28vw, 220px); }
+  .watch-desc { padding: 14px; font-size: 0.95rem; }
+  .watch-info h3 { font-size: 1rem; }
+  .watch-info .price { font-size: 1.05rem; }
+  .btn-details { padding: 0.6rem 1rem; font-size: 0.95rem; }
+  #button{ padding: 0.6rem 1.6rem; max-width: min-content; border-radius: 30px;}
+}
+
+h1, h2, h3, p, a, li {
+  word-wrap: break-word;
+  hyphens: auto;
 }
