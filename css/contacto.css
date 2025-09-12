@@ -29,6 +29,8 @@ body {
   background: var(--background-light);
   color: var(--text-color);
   line-height: 1.6;
+  margin: 0;
+  padding: 0;
 }
 
 /* ===== Header de navegación ===== */
@@ -445,21 +447,44 @@ body {
   font-weight: 500;
 }
 
+/* ===== Encabezado "Contáctanos" ===== */
+.contact-header {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  background-color: #6d7177; 
+  color: #ffffff;
+  text-align: center;
+  padding: 3rem 1rem;
+  font-family: 'Cinzel', 'Playfair Display', serif;
+  box-sizing: border-box;
+}
+
+.contact-header h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.contact-header p {
+  font-size: 1.25rem;
+  color: #ffffff;
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
-  body {
-    padding: 1.5rem 1rem;
-  }
-  
   .form-header h1 {
     font-size: 2rem;
   }
-  
+
   .form-container,
   .info-card {
     padding: 1.5rem;
   }
-  
+
   .social-grid {
     grid-template-columns: 1fr;
   }
@@ -469,11 +494,11 @@ body {
   .form-header h1 {
     font-size: 1.75rem;
   }
-  
+
   .form-header p {
     font-size: 1rem;
   }
-  
+
   .form-container,
   .info-card {
     padding: 1rem;
