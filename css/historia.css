@@ -8,7 +8,11 @@
 :root {
   --primary-color: #0a0a0a; /* Negro intenso */
   --secondary-color: #1f3a5f; /* Azul profundo */
+<<<<<<< HEAD
   --accent-color: #d4af37; /* Dorado */
+=======
+  --accent-color: #e4c580; /* Dorado */
+>>>>>>> 9b90f30 (feat: :sparkles: index catalogo y historia)
   --background-light: #f7f7f7; /* Fondo claro */
   --detail-color: #2e2e2e; /* Gris oscuro */
 
@@ -72,6 +76,7 @@ body {
   background-color: var(--accent-color);
   color: var(--primary-color);
 }
+<<<<<<< HEAD
 .catalog-hero {
   height: 50vh;
   background: url("../img/image_fondo/historia.jpg") center/cover no-repeat;
@@ -105,6 +110,9 @@ body {
   font-size: 1.2rem;
   margin-top: 0.5rem;
 }
+=======
+
+>>>>>>> 9b90f30 (feat: :sparkles: index catalogo y historia)
 /* Timeline container con línea horizontal */
 .timeline-container {
   width: 100%;
@@ -119,7 +127,11 @@ body {
   top: 3rem;
   left: 0;
   right: 0;
+<<<<<<< HEAD
   height: 12px;
+=======
+  height: 4px;
+>>>>>>> 9b90f30 (feat: :sparkles: index catalogo y historia)
   background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
   border-radius: 2px;
   z-index: 1;
@@ -147,7 +159,11 @@ body {
   width: 24px;
   height: 24px;
   background-color: var(--accent-color);
+<<<<<<< HEAD
   border: 4px solid var(--primary-color);
+=======
+  border: 4px solid var(--white);
+>>>>>>> 9b90f30 (feat: :sparkles: index catalogo y historia)
   border-radius: 50%;
   cursor: pointer;
   transition: var(--transition);
@@ -326,8 +342,13 @@ body {
 /* Fechas debajo de la línea */
 .event-date {
   margin-top: 2rem;
+<<<<<<< HEAD
   font-size: 1.4rem;
   font-weight: 800;
+=======
+  font-size: 0.75rem;
+  font-weight: 500;
+>>>>>>> 9b90f30 (feat: :sparkles: index catalogo y historia)
   color: var(--secondary-color);
   text-align: center;
 }
@@ -356,7 +377,11 @@ body {
 .gallery-grid-header h2 {
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: bold;
+<<<<<<< HEAD
   color: var(--secondary-color);
+=======
+  color: var(--primary-color);
+>>>>>>> 9b90f30 (feat: :sparkles: index catalogo y historia)
   margin-bottom: 1rem;
 }
 
@@ -409,6 +434,10 @@ body {
   color: var(--white);
   padding: 2rem 1.5rem 1.5rem;
   transform: translateY(100%);
+<<<<<<< HEAD
+=======
+  transition: var(--transition);
+>>>>>>> 9b90f30 (feat: :sparkles: index catalogo y historia)
 }
 
 .grid-item:hover .grid-overlay {
