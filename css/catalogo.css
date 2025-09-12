@@ -193,7 +193,7 @@ body {
 .product-info .price {
   font-size: 1.1rem;
   font-weight: bold;
-  color: var(--accent-color);
+  color :#0d1b2a; 
 }
 
 /* Botón dentro */
@@ -244,3 +244,33 @@ body {
   font-weight: bold;
   color: var(--secondary-color);
 }
+/* Todas las tarjetas se atenúan al hacer hover en el grid */
+.products-grid:hover .product-card {
+  transform: scale(0.9);
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+/* Capa azul sobre las tarjetas no activas */
+.products-grid:hover .product-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--secondary-color);
+  opacity: 0.7;   /* intensidad del azul */
+  transition: opacity 0.4s ease;
+  border-radius: 16px;
+  z-index: 1;
+}
+
+/* La card activa (hover) se agranda y no tiene overlay */
+.products-grid .product-card:hover {
+  transform: scale(1.3);
+  z-index: 5;
+  background-color: #E4C580;
+}
+
+.products-grid .product-card:hover::after {
+  opacity: 0; /* Quita el overlay en la card activa */
+}
+
